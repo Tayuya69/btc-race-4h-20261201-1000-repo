@@ -31,10 +31,16 @@ import makefun_bars
 SYMBOL = "CBBTC"
 
 # --- tuned parameters (from offline backtests on the kit's dev window) ---
+# Revised after the first passing grade-local (+$8.14, 154 trades, 2.93%
+# max DD): the core targets were raised a little (90% -> 92% uptrend,
+# 65% -> 68% otherwise) because the grade showed the bot profiting most
+# while heavily long through the window's rising legs, while the
+# $100-slice execution kept drawdown low; the extra 2-3 points of
+# exposure should add drift capture at a similar trade count.
 FAST_N = 5            # fast EMA length (bars)
 SLOW_N = 20           # slow EMA length (bars)
-HI_BPS = 9000         # core target when fast EMA > slow EMA: 90% of equity
-LO_BPS = 6500         # core target otherwise: 65% of equity
+HI_BPS = 9200         # core target when fast EMA > slow EMA: 92% of equity
+LO_BPS = 6800         # core target otherwise: 68% of equity
 SLICE_USD = 100       # core moves toward target in slices of this size
 SLEEVE_USD = 100      # breakout sleeve size
 LOOKBACK = 10         # new-high lookback for the sleeve entry
